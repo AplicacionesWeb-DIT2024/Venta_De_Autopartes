@@ -1,5 +1,5 @@
 {
-    "frameworks": null,
+    "framework": null,
     "outputDirectory": "public",
     "functions": {
         "api/index.php": {
