@@ -66,3 +66,30 @@ Algunas características:
 
 Arquitectura:
 Model View Controller, es un patrón de arquitectura de software ampliamente utilizado en el desarrollo de aplicaciones web y de software en general. Prorciona una estructura organizada para separar la lógica de negocio, la presentación de la infomración y la interacción del usuario en tres componentes distintos: Modelo, Vista, Controlador. Al utilizar el patrón MVC, los desarrolladores pueden trabajar de manera más modular, lo que facilita la reutilización de código y la colaboración en equipos de desarrollo.
+
+## Despliegue en producción
+
+| Componente | URL |
+|---|---|
+| Frontend (React + Vite) | https://venta-autopartes.vercel.app/ |
+| API (Laravel 10) | https://venta-autopartes-api.vercel.app/ |
+| Base de datos | PostgreSQL en Neon (serverless) |
+| Imágenes | Cloudinary |
+
+
+## Alcance y limitaciones
+
+### Incluido
+ - Autenticación con Laravel Sanctum: registro, login, logout y roles (usuario / empleado).
+ - ABM de autopartes con múltiples fotos almacenadas en Cloudinary.
+ - Carrito por usuario y confirmación de compra que genera un pedido con su detalle.
+ - Listado, búsqueda y detalle de autopartes.
+ - Frontend SPA (React + Vite) y API REST (Laravel) en Vercel: PostgreSQL en Neon.
+
+ ### Fuera de alcance
+  - Pasarela de pago real: la confirmación registra el pedido, sin cobro efectivo.
+   - Recuperación de contraseña por mail y verificación de correo.
+   - Panel de administración separado: el ABM se hace desde la misma UI según el rol
+   - Notificaciones, envíos y segumiento logístico.
+   - Importación masiva de catálogo y pruebas end-to-end automatizdas.
+   - Multi-idioma: la interfáz está en español.
