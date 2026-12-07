@@ -89,7 +89,8 @@ Model View Controller, es un patrón de arquitectura de software ampliamente uti
  ### Fuera de alcance
   - Pasarela de pago real: la confirmación registra el pedido, sin cobro efectivo.
    - Recuperación de contraseña por mail y verificación de correo.
-   - Panel de administración separado: el ABM se hace desde la misma UI según el rol
-   - Notificaciones, envíos y segumiento logístico.
-   - Importación masiva de catálogo y pruebas end-to-end automatizdas.
-   - Multi-idioma: la interfáz está en español.
+   - Panel de administración separado: el ABM se hace desde la misma UI según el rol.
+   - Notificaciones, envíos y seguimiento logístico.
+   - Importación masiva de catálogo y pruebas end-to-end automatizadas.
+   - Multi-idioma: la interfaz está en español.
+   
