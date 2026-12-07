@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\Autopart;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule; // Importa la clase Rule para validar reglas de unicidad en la actualización de autopartes
+use App\Support\FotosCloud; // Importa la clase FotosCloud para manejar la subida y eliminación de fotos en la nube
 
 class AutopartController extends Controller
 {
@@ -50,7 +50,7 @@ class AutopartController extends Controller
         if ($request->hasFile('foto')) {
             foreach ($request->file('foto') as $file) {
                 if ($file->isValid()) {
-                    $fotoPaths[] = $file->store('autoparts', 'public'); // Almacena cada foto en el disco público y guarda la ruta
+                    $fotoPaths[] = FotosCloud::subir($file); // Sube la foto y agrega la ruta al array de fotos finales
                 }
             }
         }
@@ -103,17 +103,17 @@ class AutopartController extends Controller
             $anteriores = $autopart->foto;
             if (is_array($anteriores)) {
                 foreach ($anteriores as $ruta) {
-                    Storage::disk('public')->delete($ruta);
+                    FotosCloud::borrar($ruta); // Llama al método borrar de la clase FotosCloud para eliminar la foto del almacenamiento
                 }
             } elseif (!empty($anteriores)) {
-                Storage::disk('public')->delete($anteriores);
+                FotosCloud::borrar($anteriores);
             }
 
             $fotoPaths = [];
 
             foreach ($request->file('foto') as $file) {
                 if ($file->isValid()) {
-                    $fotoPaths[] = $file->store('autoparts', 'public');
+                    $fotoPaths[] = FotosCloud::subir($file);
                 }
             }
             $validated['foto'] = $fotoPaths;
@@ -132,7 +132,7 @@ class AutopartController extends Controller
 
         if (is_array($autopart->foto)) {
             foreach ($autopart->foto as $foto) {
-                Storage::disk('public')->delete($foto); // Elimina cada foto asociada a la autoparte del almacenamiento
+                FotosCloud::borrar($foto); // Llama al método borrar de la clase FotosCloud para eliminar la foto del almacenamiento
             }
         }
 

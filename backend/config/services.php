@@ -31,4 +31,11 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'cloudinary' => [
+        'cloud' => env('CLOUDINARY_CLOUD_NAME'),
+        'preset' => env('CLOUDINARY_UPLOAD_PRESET'),
+        'key' => env('CLOUDINARY_API_KEY'),
+        'secret' => env('CLOUDINARY_API_SECRET'),
+    ],
+
 ];

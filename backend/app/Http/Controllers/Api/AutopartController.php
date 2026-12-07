@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Models\Autopart;
+use App\Support\FotosCloud;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\Storage;
 
 
 class AutopartController extends Controller
@@ -69,7 +69,7 @@ class AutopartController extends Controller
         if ($request->hasFile('foto')) {
             $fotos = [];
             foreach ($request->file('foto') as $archivo) {
-                $fotos[] = $archivo->store('autoparts', 'public');
+                $fotos[] = FotosCloud::subir($archivo);
             }
             $validated['foto'] = $fotos;
         }
@@ -118,7 +118,7 @@ class AutopartController extends Controller
         // Eliminar las fotos que ya no se quieran
         foreach ($fotosAnteriores as $fotoAnterior) {
             if (!in_array($fotoAnterior, $fotosKeep)) {
-                \Storage::disk('public')->delete($fotoAnterior);
+                FotosCloud::borrar($fotoAnterior);
             }
         }
 
@@ -126,7 +126,7 @@ class AutopartController extends Controller
         $fotosFinales = $fotosKeep;
         if ($request->hasFile('foto')) {
             foreach ($request->file('foto') as $archivo) {
-                $fotosFinales[] = $archivo->store('autoparts', 'public');
+                $fotosFinales[] = FotosCloud::subir($archivo); // Sube la foto y agrega la ruta al array de fotos finales
             }
         }
 
@@ -144,7 +144,7 @@ class AutopartController extends Controller
         // Eliminar las fotos asociadas del almacenamiento para no dejar archivos huérfanos
         if (is_array($autopart->foto)) {
             foreach ($autopart->foto as $foto) {
-                Storage::disk('public')->delete($foto);
+                FotosCloud::borrar($foto); // Llama al método borrar de la clase FotosCloud para eliminar la foto del almacenamiento
             }
         }
 
