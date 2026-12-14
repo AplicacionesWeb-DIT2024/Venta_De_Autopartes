@@ -65,11 +65,11 @@ class AutopartController extends Controller
             'foto.*' => 'image|mimes:jpeg,png,jpg,webp|max:5120',
         ]);
 
-        // Si se proporciona una foto, se almacena en el disco público y se guarda la ruta en la base de datos
+        // Si se suben fotos, las subimos a la nube y guardamos sus rutas en el array de fotos
         if ($request->hasFile('foto')) {
             $fotos = [];
             foreach ($request->file('foto') as $archivo) {
-                $fotos[] = FotosCloud::subir($archivo);
+                $fotos[] = FotosCloud::subir($archivo);// Sube la foto y agrega la ruta al array de fotos
             }
             $validated['foto'] = $fotos;
         }

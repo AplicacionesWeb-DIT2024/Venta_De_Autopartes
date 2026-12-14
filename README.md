@@ -87,7 +87,7 @@ Model View Controller, es un patrón de arquitectura de software ampliamente uti
  - Frontend SPA (React + Vite) y API REST (Laravel) en Vercel: PostgreSQL en Neon.
 
  ### Fuera de alcance
-  - Pasarela de pago real: la confirmación registra el pedido, sin cobro efectivo.
+   - Pasarela de pago real: la confirmación registra el pedido, sin cobro efectivo.
    - Recuperación de contraseña por mail y verificación de correo.
    - Panel de administración separado: el ABM se hace desde la misma UI según el rol.
    - Notificaciones, envíos y seguimiento logístico.

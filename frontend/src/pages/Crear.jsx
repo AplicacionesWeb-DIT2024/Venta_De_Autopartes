@@ -210,7 +210,7 @@ const Crear = () => {
             datos.append("stock", formData.stock);
             fotos.forEach(f => datos.append("foto[]", f)); // La foto es obligatoria
 
-            await api.post("/autoparts", datos);
+            await api.post("/autoparts", datos); // Enviar datos al backend
 
             Swal.fire({
                 icon: 'success',
@@ -218,7 +218,7 @@ const Crear = () => {
                 text: 'La autoparte se agregó correctamente.',
                 confirmButtonText: 'Aceptar'
             }).then(() => {
-                navigate("/autoparts");
+                navigate("/autoparts"); // Redirigir a la lista de autopartes después de cerrar el mensaje
             });
         } catch (error) {
             console.error("Error al crear la autoparte:", error);

@@ -18,11 +18,11 @@ function RutaEmpleado({ children }) {
   const user = JSON.parse(localStorage.getItem("user") || "null");
 
   if (!user) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/" replace />; // Redirige a la página de inicio de sesión si no hay usuario logueado
   }
 
   if (user.role !== "Empleado") {
-    return <Navigate to="/autoparts" replace />;
+    return <Navigate to="/autoparts" replace />; // Redirige a la página de Autopartes si el usuario no es un Empleado
   }
 
   return children;
