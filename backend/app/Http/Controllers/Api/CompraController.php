@@ -55,6 +55,8 @@ class CompraController extends Controller
                     'fecha_cierre' => now(),
                     'costo_total' => $total,
                     'tipo_pago' => $request->forma_pago,
+                    'estado' => 'pagado',
+                    'pagado_at' => now(),
                 ]);
 
                 // 4) Detalles + descuento del stock
