@@ -96,7 +96,7 @@ export default function PagoResultado() {
             {estado === "pendiente" && (
                 <>
                     <div className="alert alert-warning mt-4">
-                        el pago está pendiendte de confirmación. Acualizá en unos minutos.
+                        el pago está pendiente de confirmación. Acualizá en unos minutos.
                     </div>
                     <button className="btn btn-primary" onClick={() => navigate("/pedidos")}>
                         Ver mis pedidos

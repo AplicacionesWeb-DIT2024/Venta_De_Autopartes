@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Api;
+use App\Http\Controllers\Controller;
 use App\Models\Autopart;
 use App\Models\Carrito;
 use App\Models\DetallePedido;
@@ -111,7 +112,7 @@ class PagoController extends Controller
                 $pedido->delete();
             }
 
-            Log::error('MercadoPago: no se pudo iniciar el pago.' . [
+            Log::error('MercadoPago: no se pudo iniciar el pago.', [
                 'user_id' => Auth::id(),
                 'error' => $e->getMessage(),
             ]);
@@ -199,6 +200,10 @@ class PagoController extends Controller
 
     private function aplicarPago(Pedido $pedido, array $pago): void
     {
+
+        if ((string) ($pago['external_reference'] ?? '') !== (string) $pedido->id) {
+            return;
+        }
         $status = $pago['status'] ?? 'unknown';
 
         if ($status === 'approved') {
