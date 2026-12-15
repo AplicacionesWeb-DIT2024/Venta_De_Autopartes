@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AutopartController;
 use App\Http\Controllers\Api\CarritoController;
 use App\Http\Controllers\Api\CompraController;
+use App\Http\Controllers\Api\PagoController;
 use App\Http\Controllers\Api\RegisterController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Api\PedidoController;
@@ -42,9 +43,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/comprar', [CompraController::class, 'procesarCompra']);
 });
 
+// MercadoPago (Checkout Pro)
+Route::middleware('auth:sanctum')->post('/comprar/mp', [PagoController::class, 'crearPreferencia']);
+Route::post('/mp/webhook', [PagoController::class, 'webhook']);
+
 //Rutas para los pedidos
 Route::middleware('auth:sanctum')->prefix('pedidos')->group(function () {
     Route::get('/', [PedidoController::class, 'index']);
+    Route::get('/{id}/estado', [PagoController::class, 'verificar']);
     Route::get('/{id}', [PedidoController::class, 'show']);
     Route::delete('/{id}', [PedidoController::class, 'destroy']);
 });

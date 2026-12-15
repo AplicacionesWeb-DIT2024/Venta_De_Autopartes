@@ -79,6 +79,7 @@ export default function Pedidos() {
                                         <th>Pedido</th>
                                         <th>Fecha</th>
                                         <th>Total</th>
+                                        <th>Estado</th>
                                         <th className="text-center">Acciones</th>
                                     </tr>
                                 </thead>
@@ -95,7 +96,20 @@ export default function Pedidos() {
                                             <td className="text-success fw-bold">
                                                 ${formatPrecio(pedido.costo_total)} {/* costo_total porque así se ve en  el backend (CompraController)*/}
                                             </td>
-
+                                            <td>
+                                                <span
+                                                    className={
+                                                        "badge " +
+                                                        (pedido.estado === "pagado"
+                                                            ? "bg-success"
+                                                            : pedido.estado === "cancelado"
+                                                                ? "bg-danger"
+                                                                : "bg-warning text-dark")
+                                                    }
+                                                >
+                                                    {pedido.estado || "pendiente"}
+                                                </span>
+                                            </td>
                                             <td className="text-center">
                                                 <button
                                                     className="btn btn-info btn-sm"

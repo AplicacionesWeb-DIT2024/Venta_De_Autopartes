@@ -13,7 +13,16 @@ class Pedido extends Model
         'user_id',
         'fecha_cierre',
         'costo_total',
-        'tipo_pago'
+        'tipo_pago',
+        'estado',
+        'mp_preference_id',
+        'mp_payment_id',
+        'mp_status',
+        'pagado_at'
+    ];
+
+    protected $casts = [
+        'pagado_at' => 'datetime',
     ];
 
     public function detalles()
