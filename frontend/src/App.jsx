@@ -10,6 +10,7 @@ import DetalleAutoparte from './pages/DetalleAutoparte'; // Importa la página d
 import Carrito from './pages/Carrito'; // Importa la página de Carrito
 import Editar from './pages/Editar'; // Importa la página de Editar
 import ConfirmarCompra from './pages/ConfirmarCompra'; // Importa la página de ConfirmarCompra
+import PagoResultado from './pages/PagoResultado' // Importa la página de PagoResultado
 import Pedidos from './pages/Pedidos';
 import DetallePedido from "./pages/DetallePedido";
 
@@ -42,6 +43,7 @@ function App() {
         <Route path="/pedidos" element={<Pedidos />} />
         <Route path="/autoparts/:id/editar" element={<RutaEmpleado><Editar /></RutaEmpleado>} /> {/* Ruta para la página de Editar */}
         <Route path="/confirmar-compra" element={<ConfirmarCompra />} /> {/* Ruta para la página de Confirmar Compra */}
+        <Route path="/pago/resultado/:id" element={<PagoResultado />} />
         <Route path="/pedidos/:id" element={<DetallePedido />} />
       </Routes>
     </Router>

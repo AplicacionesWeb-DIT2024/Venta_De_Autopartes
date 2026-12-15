@@ -43,8 +43,16 @@ export default function ConfirmarCompra() {
         setProcesando(true);
 
         try {
-            console.log(items);
-            console.log(total);
+            if (formaPago === "MercadoPago") {
+                const { data } = await api.post("/comprar/mp");
+
+                if (!data.init_point) {
+                    throw new Error("MercadoPago no devolvió la URL de pago")
+                }
+
+                window.location.href = data.init_point;
+                return;
+            }
 
             await api.post("/comprar", { /*Tengo que poner la ruta que tiene el POST en el backend (api/comprar)*/
                 forma_pago: formaPago,
