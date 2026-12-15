@@ -41,8 +41,8 @@ return [
     'mercadopago' => [
         'access_token' => env('MP_ACCESS_TOKEN'),
         'webhook_secret' => env('MP_WEBHOOK_SECRET'),
-        'frontend_url' => env('MP_FRONTEND_URL', 'http://localhost:5173'),
-        'backend_url' => env('MP_BACKEND_URL', 'http://127.0.0.1:8000'),
+        'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
+        'backend_url' => env('BACKEND_URL', 'http://127.0.0.1:8000'),
     ]
 
 ];

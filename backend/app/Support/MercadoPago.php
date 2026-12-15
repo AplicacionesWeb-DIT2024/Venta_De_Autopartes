@@ -29,16 +29,16 @@ class MercadoPago
         return $response->json();
     }
 
-    public static function obtenerPago(string $paymmentId): array
+    public static function obtenerPago(string $paymentId): array
     {
         $response = Http::withToken(self::token())
             ->acceptJson()
             ->timeout(8)
-            ->get(self::API . '/v1/payments/' . $paymmentId);
+            ->get(self::API . '/v1/payments/' . $paymentId);
 
         if ($response->failed()) {
             Log::error('MercadoPago: error obteniendo pago', [
-                'payment_id' => $paymmentId,
+                'payment_id' => $paymentId,
                 'status' => $response->status(),
                 'body' => $response->body()
             ]);
@@ -61,7 +61,7 @@ class MercadoPago
         $v1 = null;
 
         foreach (explode(',', $xSignature) as $parts) {
-            [$clave, $valor] = array_pad(explode('=', $parts, 2), 2, null);
+            [$clave, $valor] = array_pad(explode('=', trim($parts), 2), 2, null);
 
             if ($clave === 'ts') {
                 $ts = $valor;

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import api from "../api";
 import Swal from "sweetalert2";
-import BotonCerrarSesion from "../components/BootonCerrarSesion";
+import BotonCerrarSesion from "../components/BotonCerrarSesion";
 
 export default function PagoResultado() {
     const { id } = useParams();
@@ -18,11 +18,11 @@ export default function PagoResultado() {
         let cancelado = false;
         let finalizado = false;
         let intentos = 0;
-        let interlavo;
+        let intervalo;
 
         const detener = () => {
             finalizado = true;
-            clearInterval(interlavo);
+            clearInterval(intervalo);
         }
 
         const verificar = async () => {
@@ -30,7 +30,7 @@ export default function PagoResultado() {
 
             try {
                 const { data } = await api.get(`/pedidos/${id}/estado`, {
-                    params: paymentId ? { payment_id: paymentOd } : {},
+                    params: paymentId ? { payment_id: paymentId } : {},
                 });
 
                 if (cancelado) return;
@@ -52,7 +52,7 @@ export default function PagoResultado() {
                     Swal.fire({
                         icon: "error",
                         title: "Pago rechazado",
-                        tetx: "El pago no se aprobó. Podés intentarlo de nuevo.",
+                        text: "El pago no se aprobó. Podés intentarlo de nuevo.",
                         confirmButtonText: "Volver al carrito"
                     }).then(() => navigate("/carrito"));
                 }
@@ -67,7 +67,7 @@ export default function PagoResultado() {
             }
         };
 
-        intervalo - setInterval(verificar, 3000);
+        intervalo = setInterval(verificar, 3000);
         verificar();
 
         return () => {

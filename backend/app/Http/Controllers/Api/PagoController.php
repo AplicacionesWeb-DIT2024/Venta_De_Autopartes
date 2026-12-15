@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 use App\Models\Autopart;
 use App\Models\Carrito;
 use App\Models\DetallePedido;
@@ -61,7 +61,7 @@ class PagoController extends Controller
                         'modelo' => $item->autopart->modelo,
                         'codigo' => $item->autopart->codigo,
                         'precio' => $item->autopart->precio,
-                        'stock' => $item->stock,
+                        'cantidad' => $item->stock,
                     ]);
                 }
 
@@ -83,13 +83,13 @@ class PagoController extends Controller
                     ];
                 })->values()->all(),
                 'external_reference' => (string) $pedido->id,
-                'notification_url' => $backend . '/api/mercadopago/webhook',
+                'notification_url' => $backend . '/api/mp/webhook',
                 'back_urls' => [
                     'success' => $frontend . '/pago/resultado/' . $pedido->id,
                     'pending' => $frontend . '/pago/resultado/' . $pedido->id,
                     'failure' => $frontend . '/pago/resultado/' . $pedido->id
                 ],
-                'statemnent_descriptor' => 'AUTOPARTES',
+                'statement_descriptor' => 'AUTOPARTES',
             ];
 
             if (str_starts_with($frontend, 'https://')) {
@@ -103,6 +103,7 @@ class PagoController extends Controller
             return response()->json([
                 'pedido_id' => $pedido->id,
                 'preference_id' => $preferencia['id'] ?? null,
+                'init_point' => $preferencia['init_point'] ?? null,
                 'sandbox_init_point' => $preferencia['sandbox_init_point'] ?? null,
             ], 201);
         } catch (\Throwable $e) {
@@ -110,7 +111,7 @@ class PagoController extends Controller
                 $pedido->delete();
             }
 
-            Log::error('MercadoPago: no se pudo inicar el pago.' . [
+            Log::error('MercadoPago: no se pudo iniciar el pago.' . [
                 'user_id' => Auth::id(),
                 'error' => $e->getMessage(),
             ]);
@@ -121,7 +122,7 @@ class PagoController extends Controller
         }
     }
 
-    public function webhooks(Request $request)
+    public function webhook(Request $request)
     {
         $tipo = $request->input('type', $request->query('topic'));
         $paymentId = $request->input('data.id', $request->query('data.id', $request->query('id')));
@@ -235,7 +236,7 @@ class PagoController extends Controller
             }
 
             if (abs((float) ($pago['transaction_amount'] ?? 0) - (float) $pedido->costo_total) > 0.01) {
-                throw new \RuntimeException('El monto del pago no coinicide con el pedido.');
+                throw new \RuntimeException('El monto del pago no coincide con el pedido.');
             }
 
             $autoparts = [];
@@ -246,7 +247,7 @@ class PagoController extends Controller
                     ->lockForUpdate()
                     ->first();
 
-                if (!$autopart || $autopart->stock < $detalle->stock) {
+                if (!$autopart || $autopart->stock < $detalle->cantidad) {
                     throw new \RuntimeException('Stock insuficiente para ' . $detalle->autoparte);
                 }
 
@@ -259,8 +260,8 @@ class PagoController extends Controller
                 ->delete();
 
             foreach ($pedido->detalles as $detalle) {
-                $autopart = $autoparts[$detalle->codiog];
-                $autopart->decrement('stock', $detalle->stock);
+                $autopart = $autoparts[$detalle->codigo];
+                $autopart->decrement('stock', $detalle->cantidad);
                 $autopart->refresh();
 
                 if ($autopart->stock <= 0) {
