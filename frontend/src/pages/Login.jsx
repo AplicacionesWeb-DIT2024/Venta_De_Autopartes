@@ -4,6 +4,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import './Login.css'; // Archivo para estilos personalizados
 import api from "../api"
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import Swal from "seetalert2";
+import { activarNotificaciones } from "../push";
 
 const Login = () => {
   const [username, setUsername] = useState('');
@@ -37,6 +39,34 @@ const Login = () => {
 
       // Guardar el token en localStorage
       localStorage.setItem('auth_token', response.data.token);
+
+      const email = response.data.user.email;
+      const yaPreguntamos = localStorage.getItem(`push-ask-${email}`);
+
+      if (!yaPreguntamos) {
+        localStorage.setItem(`push-ask-$email`, "1");
+
+        await Swal.fire({
+          title: "Activar notificaciones?",
+          text: "Te avisamos cuando haya autopartes nuevas o descuentos.",
+          icon: "question",
+          shoCancelButton: true,
+          confirmButtonText: "Activar",
+          cancelButtonText: "Ahora no",
+          preConfirm: () =>
+            "Notification" in window
+              ? Notification.requestPermission()
+              : "denied",
+        }).then(async (result) => {
+          if (!result.isConfirmed) return;
+
+          try {
+            await activarNotificaciones();
+          } catch (e) {
+            console.error("No se pudieron activar las notificaciones:", e);
+          }
+        });
+      }
 
       navigate('/autoparts'); // Redirige a la página de autopartes después del login exitoso
 
