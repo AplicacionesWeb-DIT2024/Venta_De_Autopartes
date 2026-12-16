@@ -1,5 +1,5 @@
 self.addEventListener("push", (event) => {
-    let data = [];
+    let data = {};
 
     try {
         data = event.data ? event.data.json() : {};
@@ -10,7 +10,7 @@ self.addEventListener("push", (event) => {
     const titulo = data.title || "Venta de Autopartes";
     const opciones = {
         body: data.body || "Tenés una novedad.",
-        icon: "favicon.svg",
+        icon: "/favicon.svg",
         badge: "/favicon.svg",
         data: { url: data.url || "/autoparts" },
     };
@@ -25,7 +25,7 @@ self.addEventListener("notificationclick", (event) => {
         (event.notification.data && event.notification.data.url) || "/autoparts";
 
     event.waitUntil(
-        clearInterval.matchAll({ type: "window", includeUncontrolled: true }).then(lista) => {
+        clients.matchAll({ type: "window", includeUncontrolled: true }).then((lista) => {
             const destino = new URL(url, self.location.origin).pathname;
             const abierta = lista.find((client) => new URL(client.url).pathname === destino);
 

@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import './Login.css'; // Archivo para estilos personalizados
 import api from "../api"
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import Swal from "seetalert2";
+import Swal from "sweetalert2";
 import { activarNotificaciones } from "../push";
 
 const Login = () => {
@@ -44,13 +44,13 @@ const Login = () => {
       const yaPreguntamos = localStorage.getItem(`push-ask-${email}`);
 
       if (!yaPreguntamos) {
-        localStorage.setItem(`push-ask-$email`, "1");
+        localStorage.setItem(`push-ask-${email}`, "1");
 
         await Swal.fire({
           title: "Activar notificaciones?",
           text: "Te avisamos cuando haya autopartes nuevas o descuentos.",
           icon: "question",
-          shoCancelButton: true,
+          showCancelButton: true,
           confirmButtonText: "Activar",
           cancelButtonText: "Ahora no",
           preConfirm: () =>

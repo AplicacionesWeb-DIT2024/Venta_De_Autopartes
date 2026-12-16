@@ -29,11 +29,11 @@ export async function activarNotificaciones() {
         return false;
     }
 
-    const regsitro = await navigator.serviceWorker.register("/sw.js");
-    let suscripcion = await regsitro.pushManager.getSubscription();
+    const registro = await navigator.serviceWorker.register("/sw.js");
+    let suscripcion = await registro.pushManager.getSubscription();
 
     if (!suscripcion) {
-        suscripcion = await regsitro.pushManager.subscribe({
+        suscripcion = await registro.pushManager.subscribe({
             userVisibleOnly: true,
             applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
         });
@@ -47,7 +47,7 @@ export async function desactivarNotificaciones() {
     if (!("serviceWorker" in navigator)) return;
 
     const registro = await navigator.serviceWorker.getRegistration("/sw.js");
-    if (!regsitro) return;
+    if (!registro) return;
 
     const suscripcion = await registro.pushManager.getSubscription();
     if (!suscripcion) return;

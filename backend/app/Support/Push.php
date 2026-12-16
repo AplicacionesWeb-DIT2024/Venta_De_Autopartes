@@ -4,7 +4,7 @@ namespace App\Support;
 
 use App\Models\PushSubscription;
 use Minishlink\WebPush\Subscription;
-use Minishlink\webPush\WebPush;
+use Minishlink\WebPush\WebPush;
 
 class Push
 {
@@ -37,7 +37,7 @@ class Push
                 $webPush->queueNotification(
                     Subscription::create([
                         'endpoint' => $suscripcion->endpoint,
-                        'keys' => $suscripcion->key,
+                        'keys' => $suscripcion->keys,
                     ]),
                     $payload
                 );

@@ -14,7 +14,7 @@ class PushController extends Controller
         $data = $request->validate([
             'endpoint' => ['required', 'url', 'max:2048'],
             'keys.p256dh' => ['required', 'string'],
-            'key.auth' => ['required', 'string'],
+            'keys.auth' => ['required', 'string'],
         ]);
 
         PushSubscription::where('endpoint', $data['endpoint'])
@@ -25,7 +25,7 @@ class PushController extends Controller
             ['user_id' => Auth::id(), 'endpoint' => $data['endpoint']],
             [
                 'keys' => [
-                    'p256dh' => $data['keys']['p256sh'],
+                    'p256dh' => $data['keys']['p256dh'],
                     'auth' => $data['keys']['auth'],
                 ],
             ]

@@ -14,12 +14,12 @@ return new class extends Migration {
             $table->json('keys');
             $table->timestamps();
 
-            $table->unique(['useri_id', 'endpoint']);
+            $table->unique(['user_id', 'endpoint']);
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('push_subscription');
+        Schema::dropIfExists('push_subscriptions');
     }
 };
