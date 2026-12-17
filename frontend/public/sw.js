@@ -15,7 +15,7 @@ self.addEventListener("push", (event) => {
         data: { url: data.url || "/autoparts" },
     };
 
-    event.waitUntil(self.ServiceWorkerRegistration.showNotificacion(titulo, opciones));
+    event.waitUntil(self.registration.showNotification(titulo, opciones));
 });
 
 self.addEventListener("notificationclick", (event) => {
