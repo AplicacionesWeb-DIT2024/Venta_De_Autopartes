@@ -59,11 +59,18 @@ class AutopartController extends Controller
         $validated['foto'] = $fotoPaths;
         $autopart = Autopart::create($validated);
 
-        Push::avisar(
-            'Nueva autoparte',
-            $autopart->marca . ' ' . $autopart->autoparte . ' ya está disponible.',
-            '/autoparts/' . $autopart->id
-        );
+        try {
+            Push::avisar(
+                'Nueva autoparte',
+                $autopart->marca . ' ' . $autopart->autoparte . ' ya está disponible.',
+                '/autoparts/' . $autopart->id
+            );
+        } catch (\Throwable $e) {
+            file_put_contents(
+                'php://stderr',
+                'PUSH_ERROR: ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine() . PHP_EOL
+            );
+        }
 
         return redirect()->route('autopartes.index')->with('success', 'Autoparte creada exitosamente.');
     }
