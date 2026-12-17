@@ -41,12 +41,16 @@ const Login = () => {
       localStorage.setItem('auth_token', response.data.token);
 
       const email = response.data.user.email;
-      const yaPreguntamos = localStorage.getItem(`push-ask-${email}`);
+      const registro =
+        "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration("/sw.js")
+          : null;
+      const suscripcion =
+        registro && "PushManager" in window
+          ? await registro.pushManager.getSubscription()
+          : null;
 
-      if (!yaPreguntamos) {
-        localStorage.setItem(`push-ask-${email}`, "1");
-
-        await Swal.fire({
+      if (!suscripcion) {
+        const { isConfirmed } = await Swal.fire({
           title: "Activar notificaciones?",
           text: "Te avisamos cuando haya autopartes nuevas o descuentos.",
           icon: "question",
@@ -57,15 +61,18 @@ const Login = () => {
             "Notification" in window
               ? Notification.requestPermission()
               : "denied",
-        }).then(async (result) => {
-          if (!result.isConfirmed) return;
+        });
 
+        if (isConfirmed) {
           try {
-            await activarNotificaciones();
+            const activada = await activarNotificaciones();
+            localStorage.setItem(`push-ask-${email}`, activada ? "1" : "0");
           } catch (e) {
             console.error("No se pudieron activar las notificaciones:", e);
           }
-        });
+        } else {
+          localStorage.setItem(`push-ask-${email}`, "0");
+        }
       }
 
       navigate('/autoparts'); // Redirige a la página de autopartes después del login exitoso
