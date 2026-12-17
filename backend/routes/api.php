@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\PagoController;
 use App\Http\Controllers\Api\RegisterController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Api\PedidoController;
+use App\Http\Controllers\Api\PushController;
 
 // Rutas para la gestión de autopartes
 Route::middleware('auth:sanctum')->prefix('autoparts')->group(function () {
@@ -53,4 +54,10 @@ Route::middleware('auth:sanctum')->prefix('pedidos')->group(function () {
     Route::get('/{id}/estado', [PagoController::class, 'verificar']);
     Route::get('/{id}', [PedidoController::class, 'show']);
     Route::delete('/{id}', [PedidoController::class, 'destroy']);
+});
+
+// Notificaciones push
+Route::middleware('auth:sanctum')->prefix('push')->group(function () {
+    Route::post('/subscribe', [PushController::class, 'subscribe']);
+    Route::delete('/subscribe', [PushController::class, 'unsubscribe']);
 });

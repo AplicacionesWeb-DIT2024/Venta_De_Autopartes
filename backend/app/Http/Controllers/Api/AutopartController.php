@@ -7,6 +7,7 @@ use App\Support\FotosCloud;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Validation\Rule;
+use App\Support\Push;
 
 
 class AutopartController extends Controller
@@ -75,6 +76,12 @@ class AutopartController extends Controller
         }
 
         $autopart = Autopart::create($validated);
+
+        Push::avisar(
+            'Nueva autoparte',
+            $autopart->marca . ' ' . $autopart->autoparte . ' ya está disponible.',
+            '/autoparts/' . $autopart->id
+        );
 
         return response()->json($autopart, 201);
     }
