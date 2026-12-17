@@ -21,6 +21,10 @@ class PushController extends Controller
             ->where('user_id', '!=', Auth::id())
             ->delete();
 
+        PushSubscription::where('user_id', Auth::id())
+            ->where('endpoint', '!=', $data['endpoint'])
+            ->delete();
+
         PushSubscription::updateOrCreate(
             ['user_id' => Auth::id(), 'endpoint' => $data['endpoint']],
             [
