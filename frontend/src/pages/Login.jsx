@@ -41,39 +41,44 @@ const Login = () => {
       localStorage.setItem('auth_token', response.data.token);
 
       const email = response.data.user.email;
-      const yaAcepto = localStorage.getItem(`push-ask-${email}`) === "1";
 
-      if (!yaAcepto) {
-        const { isConfirmed } = await Swal.fire({
-          title: "Activar notificaciones?",
-          text: "Te avisamos cuando haya novedades.",
-          icon: "question",
-          showCancelButton: true,
-          confirmButtonText: "Activar",
-          cancelButtonText: "Ahora no",
-          preConfirm: () =>
-            "Notification" in window
-              ? Notification.requestPermission()
-              : "denied",
-        });
+      // Solo los Clientes reciben push. Si un Empleado inicia sesión en el
+      //mismo navegador, no debe reemplpazar la suscripción del Cliente.
+      if (response.data.user.role === 'Cliente') {
+        const yaAcepto = localStorage.getItem(`push-ask-${email}`) === "1";
 
-        if (isConfirmed) {
-          try {
-            const activada = await activarNotificaciones();
-            localStorage.setItem(`push-ask-${email}`, activada ? "1" : "0");
-          } catch (e) {
-            console.error("No se pudieron activar las notificaciones:", e);
+        if (!yaAcepto) {
+          const { isConfirmed } = await Swal.fire({
+            title: "Activar notificaciones?",
+            text: "Te avisamos cuando haya novedades.",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Activar",
+            cancelButtonText: "Ahora no",
+            preConfirm: () =>
+              "Notification" in window
+                ? Notification.requestPermission()
+                : "denied",
+          });
+
+          if (isConfirmed) {
+            try {
+              const activada = await activarNotificaciones();
+              localStorage.setItem(`push-ask-${email}`, activada ? "1" : "0");
+            } catch (e) {
+              console.error("No se pudieron activar las notificaciones:", e);
+              localStorage.setItem(`push-ask-${email}`, "0");
+            }
+          } else {
             localStorage.setItem(`push-ask-${email}`, "0");
           }
         } else {
-          localStorage.setItem(`push-ask-${email}`, "0");
-        }
-      } else {
-        //Ya aceptó antes: re-sincroniza por si la fila se borró en el backend.
-        try {
-          await activarNotificaciones();
-        } catch (e) {
-          console.error("No se pudieron sincronizar las notificaciones.")
+          // Ya aceptó antes: re-sincroniza por si la fila se borró en el backend.
+          try {
+            await activarNotificaciones();
+          } catch (e) {
+            console.error("No se pudieron sincronizar las notificaciones.", e);
+          }
         }
       }
 
