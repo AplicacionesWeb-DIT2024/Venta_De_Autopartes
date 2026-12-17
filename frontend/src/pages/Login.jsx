@@ -41,18 +41,12 @@ const Login = () => {
       localStorage.setItem('auth_token', response.data.token);
 
       const email = response.data.user.email;
-      const registro =
-        "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration("/sw.js")
-          : null;
-      const suscripcion =
-        registro && "PushManager" in window
-          ? await registro.pushManager.getSubscription()
-          : null;
+      const yaAcepto = localStorage.getItem(`push-ask-${email}`) === "1";
 
-      if (!suscripcion) {
+      if (!yaAcepto) {
         const { isConfirmed } = await Swal.fire({
           title: "Activar notificaciones?",
-          text: "Te avisamos cuando haya autopartes nuevas o descuentos.",
+          text: "Te avisamos cuando haya novedades.",
           icon: "question",
           showCancelButton: true,
           confirmButtonText: "Activar",
@@ -69,9 +63,17 @@ const Login = () => {
             localStorage.setItem(`push-ask-${email}`, activada ? "1" : "0");
           } catch (e) {
             console.error("No se pudieron activar las notificaciones:", e);
+            localStorage.setItem(`push-ask-${email}`, "0");
           }
         } else {
           localStorage.setItem(`push-ask-${email}`, "0");
+        }
+      } else {
+        //Ya aceptó antes: re-sincroniza por si la fila se borró en el backend.
+        try {
+          await activarNotificaciones();
+        } catch (e) {
+          console.error("No se pudieron sincronizar las notificaciones.")
         }
       }
 

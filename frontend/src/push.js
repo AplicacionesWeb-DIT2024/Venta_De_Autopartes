@@ -29,15 +29,19 @@ export async function activarNotificaciones() {
         return false;
     }
 
-    const registro = await navigator.serviceWorker.register("/sw.js");
-    let suscripcion = await registro.pushManager.getSubscription();
-
-    if (!suscripcion) {
-        suscripcion = await registro.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
-        });
+    // La suscripción anterior puede ser vieja (otra VAPID) o estar huérfana.
+    //La damos de baja y creamos una nueva con la clave vigente.
+    try {
+        await desactivarNotificaciones();
+    } catch (e) {
+        console.warn("No se pudo limpiar la suscripción anterior:", e)
     }
+
+    const registro = await navigator.serviceWorker.register("/sw.js");
+    const suscripcion = await registro.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
+    })
 
     await api.post("/push/subscribe", suscripcion.toJSON());
     return true;
