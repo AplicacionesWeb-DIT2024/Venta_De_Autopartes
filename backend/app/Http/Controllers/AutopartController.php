@@ -7,6 +7,7 @@ use App\Models\Autopart;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule; // Importa la clase Rule para validar reglas de unicidad en la actualización de autopartes
 use App\Support\FotosCloud; // Importa la clase FotosCloud para manejar la subida y eliminación de fotos en la nube
+use App\Support\Push;
 
 class AutopartController extends Controller
 {
@@ -56,7 +57,13 @@ class AutopartController extends Controller
         }
 
         $validated['foto'] = $fotoPaths;
-        Autopart::create($validated);
+        $autopart = Autopart::create($validated);
+
+        Push::avisar(
+            'Nueva autoparte',
+            $autopart->marca . ' ' . $autopart->autoparte . ' ya está disponible.',
+            '/autoparts/' . $autopart->id
+        );
 
         return redirect()->route('autopartes.index')->with('success', 'Autoparte creada exitosamente.');
     }
