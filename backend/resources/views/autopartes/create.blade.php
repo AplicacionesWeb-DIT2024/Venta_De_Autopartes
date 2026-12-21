@@ -61,7 +61,7 @@
         @endif
 
         <form id="formAgregarAutoparte" action="{{ route('autopartes.store') }}" method="POST"
-            enctype="multipart/form-data">
+            enctype="multipart/form-data" novalidate>
             @csrf
 
             <div class="form-group">

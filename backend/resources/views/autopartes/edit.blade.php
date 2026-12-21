@@ -64,7 +64,7 @@
         @endif
 
         <form id="formEditarAutoparte" action="{{ route('autopartes.update', $autopart->id) }}" method="POST"
-            enctype="multipart/form-data">
+            enctype="multipart/form-data" novalidate>
             @method('PUT') @csrf
             <div class="form-group">
                 <label for="autoparte">Autoparte:</label>

@@ -32,19 +32,23 @@ class AutopartController extends Controller
             ]);
         }
 
-        $validated = $request->validate([
-            'autoparte' => 'required|string|max:255',
-            'marca' => 'required|string|max:255',
-            'modelo' => 'required|string|max:255',
-            'anioVehiculo' => 'required|integer|min:1900|max:' . date('Y'),
-            'codigo' => 'required|string|max:255|unique:autoparts,codigo', // Acá no usa Rule porque es una creación, no una actualización
-            'estado' => 'required|string|max:255',
-            'precio' => 'required|numeric|min:1|max:5000000',
-            'color' => 'required|string|max:255',
-            'stock' => 'required|integer|min:0|max:99',
-            'foto' => 'required|array|min:1|max:5', // Asegura que se suba al menos una foto y no más de cinco
-            'foto.*' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048'
-        ]);
+        $validated = $request->validate(
+            [
+                'autoparte' => 'required|string|max:255',
+                'marca' => 'required|string|max:255',
+                'modelo' => 'required|string|max:255',
+                'anioVehiculo' => 'required|integer|min:1900|max:' . date('Y'),
+                'codigo' => 'required|string|max:255|unique:autoparts,codigo', // Acá no usa Rule porque es una creación, no una actualización
+                'estado' => 'required|string|max:255',
+                'precio' => 'required|numeric|min:1|max:5000000',
+                'color' => 'required|string|max:255',
+                'stock' => 'required|integer|min:0|max:99',
+                'foto' => 'required|array|min:1|max:5', // Asegura que se suba al menos una foto y no más de cinco
+                'foto.*' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048'
+            ],
+            $this->mensajesValidacion(),
+            $this->atributosValidacion()
+        );
 
         $fotoPaths = [];
 
@@ -98,19 +102,23 @@ class AutopartController extends Controller
 
         $autopart = Autopart::findOrFail($id); // Busca la autoparte por su ID o lanza un error 404 si no se encuentra
 
-        $validated = $request->validate([
-            'autoparte' => 'required|string|max:255',
-            'marca' => 'required|string|max:255',
-            'modelo' => 'required|string|max:255',
-            'anioVehiculo' => 'required|integer|min:1900|max:' . date('Y'),
-            'codigo' => ['required', 'string', 'max:255', Rule::unique('autoparts')->ignore($id)], // Asegura que el código sea único, ignorando el registro actual
-            'estado' => 'required|string|max:255',
-            'precio' => 'required|numeric|min:1|max:5000000',
-            'color' => 'required|string|max:255',
-            'stock' => 'required|integer|min:0|max:99',
-            'foto' => 'nullable|array|max:5',
-            'foto.*' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
-        ]);
+        $validated = $request->validate(
+            [
+                'autoparte' => 'required|string|max:255',
+                'marca' => 'required|string|max:255',
+                'modelo' => 'required|string|max:255',
+                'anioVehiculo' => 'required|integer|min:1900|max:' . date('Y'),
+                'codigo' => ['required', 'string', 'max:255', Rule::unique('autoparts')->ignore($id)], // Asegura que el código sea único, ignorando el registro actual
+                'estado' => 'required|string|max:255',
+                'precio' => 'required|numeric|min:1|max:5000000',
+                'color' => 'required|string|max:255',
+                'stock' => 'required|integer|min:0|max:99',
+                'foto' => 'nullable|array|max:5',
+                'foto.*' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
+            ],
+            $this->mensajesValidacion(),
+            $this->atributosValidacion()
+        );
 
         if ($request->hasFile('foto')) {
             //Borrar fotos anteriores
@@ -153,5 +161,44 @@ class AutopartController extends Controller
         $autopart->delete(); // Elimina la autoparte
 
         return redirect()->route('autopartes.index')->with('success', 'Autoparte eliminada exitosamente.');
+    }
+
+    private function mensajesValidacion(): array
+    {
+        return [
+            'required' => 'El campo :attribute es obligatorio.',
+            'string' => 'El campo :attribute debe ser texto.',
+            'integer' => 'El campo :attribute debe ser un número entero.',
+            'numeric' => 'El campo :attribute debe ser un número.',
+            'min.numeric' => 'El campo :attribute debe ser mayor o igual a :min.',
+            'max.string' => 'El campo :attribute no puede superar los :max caracteres',
+            'max.numeric' => 'El campo :attribute no puede ser mayor a :max.',
+            'max.array' => 'No podés subir más de :max fotos',
+            'unique' => 'Ese :attribute ya está registrado.',
+            'image' => 'El archivo debe ser una imagen.',
+            'mimes' => 'La imagen debe ser jpg, jpeg, png o webp.',
+            'array' => 'El campo :attribute no tiene un formato válido.',
+            'foto.required' => 'Tenés que subir al menos una foto.',
+            'foto.min' => 'Tenés que subir al menos una foto.',
+            'foto.*.image' => 'Cada archivo debe ser una imagen.',
+            'foto.*.mimes' => 'Las imágenes deben ser jpg, jpeg, png o webp.',
+            'foto.*.max' => 'Cada imagen no puede superar los 2 MB.',
+        ];
+    }
+
+    private function atributosValidacion(): array
+    {
+        return [
+            'autoparte' => 'nombre de la autoparte',
+            'marca' => 'marca',
+            'modelo' => 'modelo',
+            'anioVehiculo' => 'año',
+            'codigo' => 'código',
+            'estado' => 'estado',
+            'precio' => 'precio',
+            'color' => 'color',
+            'stock' => 'stock',
+            'foto' => 'foto'
+        ];
     }
 }
