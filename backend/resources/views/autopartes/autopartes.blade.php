@@ -39,6 +39,8 @@
                         <th>Autoparte</th>
                         <th>Marca</th>
                         <th>Modelo</th>
+                        <th>Año</th>
+                        <th>Stock</th>
                         <th>Precio</th>
                         <th>Acciones</th>
                     </tr>
@@ -55,6 +57,8 @@
                                 <td>{{ $autopart->autoparte }}</td>
                                 <td>{{ $autopart->marca }}</td>
                                 <td>{{ $autopart->modelo }}</td>
+                                <td>{{ $autopart->anioVehiculo }}</td>
+                                <td>{{ $autopart->stock }}</td>
                                 <td>{{ number_format($autopart->precio, 0, ',', '.') }}</td>
                                 <td>
                                     @if(Auth::check() && Auth::user()->role == 'Empleado')
